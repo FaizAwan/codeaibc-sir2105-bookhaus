@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookHaus — Independent Bookshop, Berlin</title>
+<meta name="description" content="BookHaus is an independent bookshop in Berlin. Build your own book bundle, browse staff picks, and order for pickup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="nav">
+  <a class="brand" href="#top">BOOK<em>haus</em></a>
+  <nav id="nav-links">
+    <a href="#builder">Bundle Builder</a>
+    <a href="#shelf">Staff Picks</a>
+    <a href="#story">Our Shop</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="cart-btn" aria-label="Open your basket">Basket <span id="cart-badge">0</span></button>
+    <button id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="hero-pin" id="top">
+  <section class="hero" id="hero">
+    <img class="hero-img" id="hero-img" src="assets/hero.jpg" alt="Inside BookHaus — floor-to-ceiling wooden shelves and a reading corner">
+    <div class="hero-shade" id="hero-shade"></div>
+    <div class="hero-text" id="hero-text">
+      <p class="eyebrow">Berlin · Independent since 2009</p>
+      <h1>BOOKS, CHOSEN<br><em>by hand.</em></h1>
+      <p class="hero-sub">A small Berlin bookshop with tall shelves, a reading chair by the window, and bundles built around the reader — you.</p>
+      <div class="hero-btns">
+        <a href="#builder" class="btn gold">Build your bundle</a>
+        <a href="#shelf" class="btn ghost">Browse staff picks</a>
+      </div>
+    </div>
+    <div class="hero-meta" id="hero-meta"><span>Mon–Sat</span><span>10:00 – 20:00</span><span>Kreuzberg, Berlin</span></div>
+  </section>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Fiction</span><i>◆</i><span>History</span><i>◆</i><span>Children's corner</span><i>◆</i><span>Poetry shelf</span><i>◆</i><span>Bundle discount from 5 books</span><i>◆</i><span>Pickup in store</span><i>◆</i>
+  <span>Fiction</span><i>◆</i><span>History</span><i>◆</i><span>Children's corner</span><i>◆</i><span>Poetry shelf</span><i>◆</i><span>Bundle discount from 5 books</span><i>◆</i><span>Pickup in store</span><i>◆</i>
+</div></div>
+
+<section class="builder" id="builder">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Book Bundle Builder</p>
+    <h2>FILL <em>your shelf.</em></h2>
+    <p>Pick a genre, choose a bundle size, and add books — your shelf fills as you go. Bundles of 5 or more books save 10%. <span class="demo-tag">Demo prices</span></p>
+  </div>
+  <div class="builder-grid">
+    <div class="builder-left">
+      <div class="tabs" id="genre-tabs" role="tablist" aria-label="Choose a genre">
+        <button class="tab active" data-genre="fiction">Fiction</button>
+        <button class="tab" data-genre="history">History</button>
+        <button class="tab" data-genre="children">Children</button>
+        <button class="tab" data-genre="poetry">Poetry</button>
+      </div>
+      <div id="book-list"></div>
+    </div>
+    <aside class="shelf-panel">
+      <div class="size-row">
+        <span>Bundle size</span>
+        <div class="sizes" id="size-picker" role="group" aria-label="Bundle size">
+          <button data-size="3">3</button>
+          <button data-size="5" class="active">5</button>
+          <button data-size="8">8</button>
+        </div>
+      </div>
+      <div class="shelf-wrap">
+        <div class="shelf" id="shelf-visual" aria-live="polite"></div>
+        <div class="shelf-plank"></div>
+        <p class="shelf-count"><strong id="bundle-count">0</strong> of <span id="bundle-size-label">5</span> books on your shelf</p>
+      </div>
+      <div class="shelf-info">
+        <div class="row"><span>Subtotal</span><strong id="bundle-subtotal">€0.00</strong></div>
+        <div class="row discount" id="discount-row" hidden><span>Bundle discount (10%)</span><strong id="bundle-discount">−€0.00</strong></div>
+        <div class="row total"><span>Bundle total</span><strong id="bundle-total">€0.00</strong></div>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <p id="bundle-hint">Add books to fill your shelf. Five or more unlocks the 10% bundle discount.</p>
+        <ul id="bundle-list"></ul>
+        <button id="bundle-order" class="btn gold full" disabled>Order this bundle on WhatsApp</button>
+        <button id="bundle-clear" class="btn text full" hidden>Clear the shelf</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="rail-sec" id="shelf">
+  <div class="sec-head row reveal">
+    <div>
+      <p class="eyebrow">Staff Picks</p>
+      <h2>ON THE TABLE <em>this week</em></h2>
+    </div>
+    <div class="rail-btns">
+      <button id="rail-prev" aria-label="Previous books">←</button>
+      <button id="rail-next" aria-label="Next books">→</button>
+    </div>
+  </div>
+  <div class="tabs light" id="rail-filters" aria-label="Filter staff picks by genre">
+    <button class="tab active" data-filter="all">All</button>
+    <button class="tab" data-filter="fiction">Fiction</button>
+    <button class="tab" data-filter="history">History</button>
+    <button class="tab" data-filter="children">Children</button>
+    <button class="tab" data-filter="poetry">Poetry</button>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="rail-hint">Drag or use the arrows · Add puts a book in your basket</p>
+</section>
+
+<section class="story" id="story">
+  <div class="story-img reveal"><img src="assets/interior.jpg" alt="Readers browsing the tall shelves at BookHaus" loading="lazy"><img class="stack-img" src="assets/stack.jpg" alt="A stack of books with a cup of tea by the window" loading="lazy"></div>
+  <div class="story-text reveal">
+    <p class="eyebrow">Our Shop</p>
+    <h2>ONE ROOM.<br><em>Twelve thousand stories.</em></h2>
+    <p>BookHaus opened in 2009 in a former Kreuzberg bakery. We kept the tall windows, built the shelves ourselves, and still write every recommendation card by hand.</p>
+    <p>Come for a single novel, leave with a bundle someone who loves books helped you build. The reading chair by the window is always free.</p>
+    <div class="stats">
+      <div><strong>12k</strong><span>titles in store</span></div>
+      <div><strong>16</strong><span>years in Kreuzberg</span></div>
+      <div><strong>4</strong><span>booksellers, no scripts</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <figure class="reveal"><img src="assets/berlin.jpg" alt="A Berlin bookshop glowing at night under a BÜCHER sign" loading="lazy"><figcaption>Berlin after dark</figcaption></figure>
+  <figure class="reveal"><img src="assets/children.jpg" alt="Colourful picture books in the children's corner" loading="lazy"><figcaption>The children's corner</figcaption></figure>
+  <figure class="reveal"><img src="assets/poetry.jpg" alt="Antique leather-bound poetry volumes" loading="lazy"><figcaption>Poetry, old and new</figcaption></figure>
+  <figure class="reveal"><img src="assets/spines.jpg" alt="Shelves of colourful book spines" loading="lazy"><figcaption>Spines we know by heart</figcaption></figure>
+</section>
+
+<section class="visit" id="visit">
+  <img class="visit-bg" src="assets/openbook.jpg" alt="" loading="lazy">
+  <div class="visit-shade"></div>
+  <div class="visit-card reveal">
+    <p class="eyebrow">Visit &amp; Pickup</p>
+    <h2>RESERVE <em>a reading chair</em></h2>
+    <p id="visit-summary">Tell us when you're coming — we'll keep your bundle and the window chair ready.</p>
+    <form id="visit-form">
+      <label>Name<input required id="v-name" placeholder="Your name"></label>
+      <div class="form-row">
+        <label>Date<input required type="date" id="v-date"></label>
+        <label>Time<select id="v-time"><option>10:30</option><option>12:00</option><option>15:00</option><option>17:30</option><option>19:00</option></select></label>
+        <label>For<select id="v-kind"><option>Bundle pickup</option><option>Reading chair</option><option>Gift advice</option></select></label>
+      </div>
+      <button class="btn gold full" type="submit">Send on WhatsApp</button>
+      <p class="demo-note">This opens WhatsApp with your details filled in — nothing is reserved until the shop confirms. Prices shown are demo prices.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-brand">BOOK<em>haus</em></div>
+  <div class="foot-grid">
+    <div>
+      <h4>Visit</h4>
+      <p>Oranienstraße, Kreuzberg<br>Berlin · Mon–Sat 10:00–20:00</p>
+    </div>
+    <div>
+      <h4>Browse</h4>
+      <p><a href="#builder">Bundle builder</a><br><a href="#shelf">Staff picks</a><br><a href="#visit">Reserve a chair</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="https://wa.me/923012481127">WhatsApp 0301-2481127</a><br><a href="mailto:aibcsuleman2105@gmail.com">aibcsuleman2105@gmail.com</a></p>
+    </div>
+  </div>
+  <p class="foot-note">BookHaus — a demo storefront. Book titles and prices are illustrative demo prices.</p>
+</footer>
+
+<div id="drawer-shade"></div>
+<aside id="drawer" aria-label="Your basket">
+  <div class="drawer-head"><h3>Your <em>basket</em></h3><button id="drawer-close" aria-label="Close basket">✕</button></div>
+  <ul id="drawer-list"></ul>
+  <p id="drawer-empty">Your basket is empty. Add a book from the staff picks table.</p>
+  <div class="drawer-foot">
+    <div class="row"><span>Basket total</span><strong id="drawer-total">€0.00</strong></div>
+    <p class="demo-note">Demo prices. Pickup in store, pay at the counter.</p>
+    <button id="drawer-order" class="btn gold full" disabled>Order basket on WhatsApp</button>
+  </div>
+</aside>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
